@@ -31,7 +31,7 @@ class ChooseStageScene extends React.PureComponent<{
       this.onChoosePrevStage()
     } else if (event.code === config.control.right) {
       this.onChooseNextStage()
-    } else if (event.code === config.control.fire) {
+    } else if (event.code === config.control.fire || event.code === 'Space') {
       this.onStartPlay()
     }
   }

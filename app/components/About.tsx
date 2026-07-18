@@ -42,7 +42,7 @@ const AboutGame = () => (
       <b>WASD</b>
       ：控制方向
       <br />
-      <b>J</b>
+      <b>J / 空格</b>
       ：控制开火
     </p>
     <p>

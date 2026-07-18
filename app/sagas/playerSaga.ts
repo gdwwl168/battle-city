@@ -32,7 +32,7 @@ export default function* playerSaga(playerName: PlayerName, config: PlayerConfig
   function* borrowLifeWatcher() {
     const chan = eventChannel(emit => {
       const callback = (event: KeyboardEvent) => {
-        if (event.code === config.control.fire) {
+        if (event.code === config.control.fire || (config.control.fire === 'KeyJ' && event.code === 'Space')) {
           emit('borrow')
         }
       }

@@ -54,7 +54,7 @@ export class GameTitleSceneContent extends React.PureComponent<
       this.setState({ choice: nextChoice(choice) })
     } else if (event.code === config.control.up) {
       this.setState({ choice: prevChoice(choice) })
-    } else if (event.code === config.control.fire) {
+    } else if (event.code === config.control.fire || event.code === 'Space') {
       this.onChoose(choice)
     }
   }

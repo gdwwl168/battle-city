@@ -34,9 +34,15 @@ export default function* playerController(tankId: TankId, config: PlayerConfig) 
     }
   }
 
+  function isFireKey(code: string) {
+    // 玩家一：J 或 空格 均可开火；其它玩家仍用配置键
+    return code === config.control.fire || (config.control.fire === 'KeyJ' && code === 'Space')
+  }
+
   function onKeyDown(event: KeyboardEvent) {
     const code = event.code
-    if (code === config.control.fire) {
+    if (isFireKey(code)) {
+      if (code === 'Space') event.preventDefault()
       firePressing = true
       firePressed = true
     } else if (code == config.control.left) {
@@ -52,7 +58,7 @@ export default function* playerController(tankId: TankId, config: PlayerConfig) 
 
   function onKeyUp(event: KeyboardEvent) {
     const code = event.code
-    if (code === config.control.fire) {
+    if (isFireKey(code)) {
       firePressing = false
     } else if (code === config.control.left) {
       pull(pressed, 'left')
