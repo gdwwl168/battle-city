@@ -23,7 +23,11 @@ export default ({
   <svg
     ref={refFn}
     className="screen"
-    style={{ background }}
+    style={{
+      background,
+      imageRendering: 'pixelated',
+    }}
+    shapeRendering="crispEdges"
     width={SCREEN_WIDTH * ZOOM_LEVEL}
     height={SCREEN_HEIGHT * ZOOM_LEVEL}
     viewBox={`0 0 ${SCREEN_WIDTH} ${SCREEN_HEIGHT}`}

@@ -60,6 +60,7 @@ export default class Image extends React.PureComponent<ImageProps> {
         cache.set(imageKey, url)
         DEV.LOG_PERF && console.timeEnd(`Image: loading content of ${imageKey}`)
       }
+      const { style: otherStyle, ...rest } = other as any
       return (
         <image
           data-imageKey={imageKey}
@@ -67,7 +68,9 @@ export default class Image extends React.PureComponent<ImageProps> {
           href={cache.get(imageKey)}
           width={width}
           height={height}
-          {...other}
+          shapeRendering="crispEdges"
+          {...rest}
+          style={{ imageRendering: 'pixelated', ...(otherStyle || {}) }}
         />
       )
     }

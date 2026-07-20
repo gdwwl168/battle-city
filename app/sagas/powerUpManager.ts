@@ -85,7 +85,8 @@ function* shovel() {
     const { map: map1, tanks: tanks1 } = yield select()
     yield put(actions.updateMap(convertToSteels(map1, tanks1)))
 
-    yield Timing.delay(f(1076))
+    // 原版 1076 帧；加固时间 x3
+    yield Timing.delay(f(1076 * 3))
 
     // 总共闪烁6次
     for (let i = 0; i < 6; i++) {

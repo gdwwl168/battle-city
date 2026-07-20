@@ -41,7 +41,8 @@ class App extends React.PureComponent<{ game: GameRecord }> {
             <Route path="/stage/:stageName" component={GameScene} />
             <Route component={GameTitleScene} />
           </Switch>
-          {DEV.HIDE_ABOUT ? null : <About />}
+          {/* 本地版：不显示右侧说明栏（含 gameover） */}
+          {false && !DEV.HIDE_ABOUT ? <About /> : null}
           {DEV.INSPECTOR && <Inspector />}
         </div>
       </ConnectedRouter>

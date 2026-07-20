@@ -10,7 +10,7 @@ export function playerReducerFactory(playerName: PlayerName) {
     } else if (action.type === A.SetPlayerTankSpawningStatus && action.playerName === playerName) {
       return state.set('isSpawningTank', action.isSpawning)
     } else if (action.type === A.StartGame) {
-      return state.set('lives', 3)
+      return state.set('lives', 36)
     } else if (action.type === A.SetReservedTank && action.playerName === playerName) {
       return state.set('reservedTank', action.tank)
     } else if (action.type === A.SetTankToDead) {

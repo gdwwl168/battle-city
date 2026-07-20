@@ -164,8 +164,15 @@ export class TankClassBase extends React.Component<P, S> {
     const color = resolveTankColorConfig(tank).find(time - this.startTime)
     const shape = tank.moving ? tireShapeTiming.find(time - this.startTime) : lastTireShape
     const imageKey = `Tank/${tank.side}/${tank.level}/${color}/${shape}`
+    // disabled：不用 <image> 贴图缓存，直接画 rect/path，放大后像素边缘更清晰
     const img = (
-      <Image imageKey={imageKey} transform={calculateTankTransform(tank)} width="16" height="16">
+      <Image
+        disabled
+        imageKey={imageKey}
+        transform={calculateTankTransform(tank)}
+        width="16"
+        height="16"
+      >
         {React.createElement(resolveTankComponent(tank.side, tank.level), { color, shape })}
       </Image>
     )

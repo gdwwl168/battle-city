@@ -13,7 +13,8 @@ export const BULLET_SIZE = 3
 /** 摧毁steel的最低子弹power值 */
 export const STEEL_POWER = 3
 
-export const ZOOM_LEVEL = 2
+/** 放大倍数：越大像素块越大、越清晰（原版为 2） */
+export const ZOOM_LEVEL = 4
 export const SCREEN_WIDTH = 16 * BLOCK_SIZE
 export const SCREEN_HEIGHT = 15 * BLOCK_SIZE
 
@@ -26,25 +27,26 @@ export const MULTI_PLAYERS_SEARCH_KEY = 'multi-players'
  */
 type Schema = { [color: string]: { a: string; b: string; c: string } }
 export const TANK_COLOR_SCHEMES: Schema = {
+  // 提高对比，轮廓更清楚（仍保持原版配色感觉）
   yellow: {
-    a: '#E7E794',
-    b: '#E79C21',
-    c: '#6B6B00',
+    a: '#FFF59A',
+    b: '#F0A020',
+    c: '#5A4A00',
   },
   green: {
-    a: '#B5F7CE',
-    b: '#008C31',
-    c: '#005200',
+    a: '#C8FFD8',
+    b: '#00A838',
+    c: '#003D18',
   },
   silver: {
     a: '#FFFFFF',
-    b: '#ADADAD',
-    c: '#00424A',
+    b: '#C0C0C0',
+    c: '#1A3A40',
   },
   red: {
     a: '#FFFFFF',
-    b: '#B53121',
-    c: '#5A007B',
+    b: '#E03028',
+    c: '#4A0060',
   },
 }
 

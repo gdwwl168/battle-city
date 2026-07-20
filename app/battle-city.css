@@ -31,6 +31,25 @@
   display: block;
   user-select: none;
   cursor: default;
+  /* 像素画：关闭平滑缩放，边缘清晰 */
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+  shape-rendering: crispEdges;
+  -ms-interpolation-mode: nearest-neighbor;
+}
+
+.screen image,
+.screen rect,
+.screen use {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  shape-rendering: crispEdges;
+}
+
+/* 青草半透明，草下坦克/子弹更易看见 */
+.forest-layer {
+  opacity: 0.42;
 }
 
 .gallery .svg,

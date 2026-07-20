@@ -1,6 +1,6 @@
 import classNames from 'classnames'
 import React from 'react'
-import { Route, Switch } from 'react-router-dom'
+import { Route, RouteComponentProps, Switch, withRouter } from 'react-router-dom'
 
 const AboutGallery = () => (
   <div>
@@ -79,7 +79,7 @@ const AboutTitle = () => (
   </div>
 )
 
-export default class About extends React.Component {
+class About extends React.Component<RouteComponentProps> {
   state = { hide: false }
 
   onHide = () => {
@@ -88,6 +88,10 @@ export default class About extends React.Component {
 
   render() {
     const { hide } = this.state
+    // 游戏结束页不显示右侧说明
+    if (this.props.location.pathname === '/gameover') {
+      return null
+    }
     return (
       <div className={classNames('about', { hide })}>
         <button className="close" onClick={this.onHide}>
@@ -105,7 +109,7 @@ export default class About extends React.Component {
           <Route path="/list" render={AboutList} />
           <Route path="/editor" render={AboutEditor} />
           <Route path="/gallery" render={AboutGallery} />
-          <Route exact path="/gameover" render={AboutGame} />
+          <Route exact path="/gameover" render={() => null} />
           <Route path="/choose" render={AboutChoose} />
           <Route path="/stage" render={AboutGame} />
           <Route render={AboutTitle} />
@@ -114,3 +118,5 @@ export default class About extends React.Component {
     )
   }
 }
+
+export default withRouter(About)
